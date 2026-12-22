@@ -8,7 +8,8 @@ int main(void)
 
 	while (1)
 	{
-		printf("($) ");
+		if (isatty(STDIN_FILENO))
+	        printf("($) ");
 		nread = getline(&line, &cap, stdin);
 		if (nread == -1)
 		{
