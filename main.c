@@ -9,13 +9,15 @@ int main(void)
 	while (1)
 	{
 		if (isatty(STDIN_FILENO))
-	        printf("($) ");
+			printf("($) ");
 		nread = getline(&line, &cap, stdin);
 		if (nread == -1)
 		{
 			free(line);
 			return (0);
 		}
-		printf("%s", line);
+		if (line[nread - 1] == '\n')
+			line[nread - 1] = '\0';
+		printf("[%s]\n", line);
 	}
 }
