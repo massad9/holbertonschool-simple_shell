@@ -1,17 +1,24 @@
 #include "shell.h"
 
-int main(void)
+/**
+ * main - Entry point for the simple shell
+ * @argc: Number of arguments
+ * @argv: Array of argument strings
+ *
+ * Return: Always 0
+ */
+int main(int argc, char **argv)
 {
-	char *line = NULL;
+	char *line = NULL, *args[2];
 	size_t cap = 0;
 	ssize_t nread;
-	char *args[2];
 	pid_t pid;
 
+	(void)argc;
 	while (1)
 	{
 		if (isatty(STDIN_FILENO))
-			printf("($) ");
+			printf("($) "), fflush(stdout);
 		nread = getline(&line, &cap, stdin);
 		if (nread == -1)
 		{
@@ -23,15 +30,15 @@ int main(void)
 		args[0] = line;
 		args[1] = NULL;
 		pid = fork();
-		if (pid == 0)
+		if (pid == -1)
+			perror(argv[0]);
+		else if (pid == 0)
 		{
 			execve(args[0], args, environ);
-			perror("./hsh");
+			perror(argv[0]);
 			_exit(127);
 		}
 		else
-		{
 			wait(NULL);
-		}
 	}
 }
