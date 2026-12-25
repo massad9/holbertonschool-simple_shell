@@ -1,0 +1,21 @@
+.TH SIMPLE_SHELL 1 "December 2026" "1.0" "Simple Shell Manual"
+.SH NAME
+hsh \- simple UNIX command-line interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B hsh
+is a simple UNIX shell written in C for Holberton School. It reads commands from standard input, creates a child process with fork, runs the command with execve, and waits for it to finish. It works in both interactive and non-interactive modes.
+.SH EXAMPLES
+.PP
+Interactive mode:
+.nf
+$ ./hsh
+($) /bin/ls
+($) /bin/pwd
+.fi
+.PP
+Non-interactive mode:
+.nf
+$ echo "/bin/ls" | ./hsh
+.fi
