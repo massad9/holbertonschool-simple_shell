@@ -1,40 +1,55 @@
 #include "shell.h"
 
 /**
+ * split_line - Splits a line into an array of words
+ * @line: The line to split (it is modified)
+ * @args: Array that receives the words, ends with NULL
+ */
+void split_line(char *line, char **args)
+{
+	int i = 0;
+
+	args[0] = strtok(line, DELIMITERS);
+	while (args[i] != NULL && i < MAX_ARGS - 1)
+	{
+		i++;
+		args[i] = strtok(NULL, DELIMITERS);
+	}
+	args[i] = NULL;
+}
+
+/**
  * main - Entry point for the simple shell
  * @argc: Number of arguments
  * @argv: Array of argument strings
  *
- * Return: Always 0
+ * Return: The status of the last command
  */
 int main(int argc, char **argv)
 {
-	char *line = NULL, *args[64];
-	size_t cap = 0, i;
-	ssize_t nread;
-	pid_t pid;
+	char *line = NULL, *args[MAX_ARGS];
+	size_t cap = 0;
+	unsigned int count = 0;
+	int status = 0, interactive = isatty(STDIN_FILENO);
 
 	(void)argc;
 	while (1)
 	{
-		if (isatty(STDIN_FILENO))
-			printf("#cisfun$ "), fflush(stdout);
-		nread = getline(&line, &cap, stdin);
-		if (nread == -1)
-			return (free(line), 0);
-		i = 0;
-		args[i] = strtok(line, " \t\n\r");
-		while (args[i] && i < 63)
-			args[++i] = strtok(NULL, " \t\n\r");
-		args[i] = NULL;
-		if (args[0] == NULL)
+		if (interactive)
+		{
+			printf("#cisfun$ ");
+			fflush(stdout);
+		}
+		if (getline(&line, &cap, stdin) == -1)
+			break;
+		count++;
+		split_line(line, args);
+		if (args[0] == NULL || handle_builtin(args, line, status))
 			continue;
-		pid = fork();
-		if (pid == -1)
-			perror(argv[0]);
-		else if (pid == 0)
-			execve(args[0], args, environ), perror(argv[0]), _exit(127);
-		else
-			wait(NULL);
+		status = execute(args, argv[0], count);
 	}
+	if (interactive)
+		printf("\n");
+	free(line);
+	return (status);
 }

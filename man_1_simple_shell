@@ -5,17 +5,28 @@ hsh \- simple UNIX command-line interpreter
 .B ./hsh
 .SH DESCRIPTION
 .B hsh
-is a simple UNIX shell written in C for Holberton School. It reads commands from standard input, creates a child process with fork, runs the command with execve, and waits for it to finish. It works in both interactive and non-interactive modes.
+is a simple UNIX shell written in C for Holberton School. It reads commands from standard input, looks for the program (using PATH when the name has no slash), runs it in a child process, and waits for it to finish. It works in both interactive and non-interactive modes.
+.SH BUILT-IN COMMANDS
+.TP
+.B exit
+Leave the shell with the status of the last command.
+.TP
+.B env
+Print the current environment.
+.SH EXIT STATUS
+The status of the last command. 127 if a command was not found, 126 if it could not be executed.
 .SH EXAMPLES
 .PP
 Interactive mode:
 .nf
 $ ./hsh
-($) /bin/ls
-($) /bin/pwd
+#cisfun$ ls
+#cisfun$ /bin/pwd
 .fi
 .PP
 Non-interactive mode:
 .nf
 $ echo "/bin/ls" | ./hsh
 .fi
+.SH AUTHORS
+See the AUTHORS file.
