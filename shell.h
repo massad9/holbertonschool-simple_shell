@@ -11,7 +11,6 @@
 
 #define MAX_ARGS 1024
 #define DELIMITERS " \t\n\r"
-#define DEFAULT_PATH "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
 extern char **environ;
 

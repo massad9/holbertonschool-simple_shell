@@ -80,10 +80,8 @@ char *find_command(const char *cmd, int *status)
 		*status = check_file(cmd);
 		return (*status == 0 ? strdup(cmd) : NULL);
 	}
-	if (dir == NULL)
-		dir = DEFAULT_PATH;
 	*status = 127;
-	while (1)
+	while (dir != NULL)
 	{
 		len = strcspn(dir, ":");
 		full = join_path(dir, len, cmd);
